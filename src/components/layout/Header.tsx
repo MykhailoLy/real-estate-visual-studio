@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { createPortal } from "react-dom";
 import {
   BookOpen,
@@ -324,6 +324,33 @@ export function getCurrentLanguage(
   return getPathLanguage(pathname) ?? savedLanguage ?? "en";
 }
 
+// Next Link can change a fragment with pushState, without firing hashchange.
+function subscribeToFragment(update: () => void) {
+  const navigation = (window as Window & { navigation?: EventTarget }).navigation;
+  navigation?.addEventListener("currententrychange", update);
+  window.addEventListener("hashchange", update);
+  window.addEventListener("popstate", update);
+  return () => {
+    navigation?.removeEventListener("currententrychange", update);
+    window.removeEventListener("hashchange", update);
+    window.removeEventListener("popstate", update);
+  };
+}
+
+function isLocalPage(pathname: string) {
+  return pathname === "/local" || pathname === "/es/local";
+}
+
+function localServiceFragment() {
+  const hash = window.location.hash.replace(/^#coverage-/, "#");
+  const links = getTopLevelForPath("/local").subLinks;
+  return hash === "#2d-floor-plan" || links.some((link) => link.href === hash) ? hash : "";
+}
+
+function useLocalServiceFragment(pathname: string) {
+  return useSyncExternalStore(subscribeToFragment, () => isLocalPage(pathname) ? localServiceFragment() : "", () => "");
+}
+
 function getLanguageHref(pathname: string, language: SiteLanguage): string {
   const normalized = normalizeLanguagePath(pathname);
   if (language === "es") {
@@ -342,7 +369,7 @@ export function getLocaleAwareHref(href: string, language: SiteLanguage): string
 export default function Header() {
   const pathname = usePathname() ?? "/";
   const currentLanguage: SiteLanguage = getPathLanguage(pathname) ?? "en";
-  const active = getTopLevelForPath(pathname);
+  const active = getTopLevelForPath(getEnglishPath(pathname) ?? pathname);
   const [menuOpen, setMenuOpen] = useState(false);
   const menuButtonRef = useRef<HTMLButtonElement | null>(null);
   const menuPanelRef = useRef<HTMLDivElement | null>(null);
@@ -1073,6 +1100,8 @@ export function MarketLanguageSelector({
   getLanguageOptionHref?: (language: SiteLanguage) => string;
   marketOnly?: boolean;
 }) {
+  const fragment = useLocalServiceFragment(pathname);
+  const LanguageLink = isLocalPage(pathname) ? "a" : Link;
   const [region, setRegion] = useDisplayRegion();
   const [open, setOpen] = useState(false);
   const [panelPos, setPanelPos] = useState<{
@@ -1241,13 +1270,14 @@ export function MarketLanguageSelector({
             {languageOptions.map((option) => {
               const active = option.code === currentLanguage;
               return (
-                <Link
+                <LanguageLink
                   key={option.code}
                   href={
                     getLanguageOptionHref?.(option.code) ??
-                    getLanguageHref(pathname, option.code)
+                    (getLanguageHref(pathname, option.code) + fragment)
                   }
-                  onClick={() => {
+                  onClick={(event) => {
+                    if (isLocalPage(pathname)) event.currentTarget.hash = localServiceFragment();
                     onLanguageChange(option.code);
                     setOpen(false);
                     onNavigate?.();
@@ -1261,7 +1291,7 @@ export function MarketLanguageSelector({
                   )}
                 >
                   {option.label}
-                </Link>
+                </LanguageLink>
               );
             })}
           </div>
@@ -1351,6 +1381,8 @@ function LanguageSelector({
   onNavigate?: () => void;
   onLanguageChange: (language: SiteLanguage) => void;
 }) {
+  const fragment = useLocalServiceFragment(pathname);
+  const LanguageLink = isLocalPage(pathname) ? "a" : Link;
   const options: { code: SiteLanguage; label: string }[] = [
     { code: "en", label: "English" },
     { code: "es", label: "Español" },
@@ -1367,12 +1399,13 @@ function LanguageSelector({
       {options.map((option) => {
         const active = option.code === currentLanguage;
         return (
-          <Link
+          <LanguageLink
             key={option.code}
-            href={option.code === currentLanguage ? pathname : getLanguageHref(pathname, option.code)}
+            href={(active ? pathname : getLanguageHref(pathname, option.code)) + fragment}
             hrefLang={option.code}
             lang={option.code}
-            onClick={() => {
+            onClick={(event) => {
+              if (isLocalPage(pathname)) event.currentTarget.hash = localServiceFragment();
               onLanguageChange(option.code);
               onNavigate?.();
             }}
@@ -1385,7 +1418,7 @@ function LanguageSelector({
             )}
           >
             {option.label}
-          </Link>
+          </LanguageLink>
         );
       })}
     </nav>

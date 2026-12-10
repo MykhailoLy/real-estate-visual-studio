@@ -1,3 +1,4 @@
+import ProjectQuote from "@/components/pricing/ProjectQuote";
 import type { Metadata } from "next";
 import { Paintbrush, Wrench, Trees, Layers } from "lucide-react";
 import ServicePage from "@/components/pricing/ServicePage";
@@ -56,6 +57,7 @@ export default function VirtualRenovationPricingPage() {
       priceLine="Option-based pricing"
       orderHref="/dashboard/orders/new/virtual-renovation"
       orderLabel="Order Virtual Renovation"
+      quoteAction={<ProjectQuote service="Virtual Renovation" unit="images" />}
       whenToUseTitle="When to use Virtual Renovation"
       whenToUseDescription="Virtual renovation helps buyers and sellers see the potential of a property without construction — turning dated or empty spaces into confident listing visuals."
       useCases={[
@@ -122,21 +124,35 @@ export default function VirtualRenovationPricingPage() {
       uploadFootnote="Required fields are marked *. Detailed per-image instructions always produce the best results."
       pricingTitle="Virtual Renovation pricing"
       pricingDescription="Select only the options you need. Pricing is per option, per image — stack as many as required."
-      pricingCards={[
-        ...INTERNAL.slice(0, 6).map((row, i) => ({
-          label: row.label,
-          price: <CatalogPriceText priceKey={row.priceKey} />,
-          unit: "per image",
-          note: i === 0 ? "Replace existing flooring with a new surface finish." :
-                i === 1 ? "Change wall finishes, texture, or paint colour." :
-                i === 2 ? "Update ceiling finish or add detail." :
-                i === 3 ? "Remove items before applying renovation options." :
-                i === 4 ? "Add or remove walls to reconfigure the layout." :
-                "Complete or redesign the kitchen cabinetry and layout.",
-          isBase: i === 0,
-        })),
-      ]}
-      pricingFootnote={`Full internal option list also includes: ${INTERNAL.slice(6).map(r => r.label).join(", ")}. External options include: ${EXTERNAL.map(r => r.label).join(", ")}. All priced per image — visit the order form to build your exact combination.`}
+      pricingCards={INTERNAL.slice(0, 6).map((row) => ({
+        label: row.label,
+        price: <CatalogPriceText priceKey={row.priceKey} />,
+        unit: "per image",
+        note: row.description,
+      }))}
+      pricingFootnote={
+        <details className="rounded-xl border border-border bg-surface px-5 py-4">
+          <summary className="cursor-pointer font-semibold text-primary">
+            More interior options and exterior prices
+          </summary>
+          {[
+            { title: "More interior options", options: INTERNAL.slice(6) },
+            { title: "Exterior options", options: EXTERNAL },
+          ].map(({ title, options }) => (
+            <div key={title} className="mt-5">
+              <h3 className="font-bold text-primary">{title}</h3>
+              <dl className="mt-2 divide-y divide-border">
+                {options.map((row) => (
+                  <div key={row.id} className="flex justify-between gap-4 py-2">
+                    <dt>{row.label}</dt>
+                    <dd className="shrink-0"><CatalogPriceText priceKey={row.priceKey} suffix=" / image" /></dd>
+                  </div>
+                ))}
+              </dl>
+            </div>
+          ))}
+        </details>
+      }
       faqTitle="Virtual Renovation questions"
       faqItems={[
         {

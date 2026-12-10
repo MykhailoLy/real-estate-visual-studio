@@ -1,3 +1,4 @@
+import ProjectQuote from "@/components/pricing/ProjectQuote";
 import ServiceSectionNav from "@/components/pricing/ServiceSectionNav";
 import type { Metadata } from "next";
 import Link from "next/link";
@@ -202,12 +203,19 @@ const PRICING_CARDS: Array<{
   isBase: boolean;
 }> = [
   {
-    label: "2D Floor Plan Redraw",
+    label: "2D Redraw · Black & White",
     priceKey: "floor-plan-2d-bw" as const,
     prefix: "From ",
     unit: "per floor",
-    note: "Black & white or full colour, per storey.",
+    note: "A black-and-white redraw of one storey.",
     isBase: true,
+  },
+  {
+    label: "2D Redraw · Full Colour",
+    priceKey: "floor-plan-2d-colour",
+    unit: "per floor",
+    note: "A colour redraw of one storey.",
+    isBase: false,
   },
   {
     label: "3D Floor Plan",
@@ -458,6 +466,7 @@ export default async function FloorPlansPage() {
               </Link>
             </div>
           </div>
+          <ProjectQuote service="Floor Plans" unit="floors" />
           <ServiceSectionNav locale="en" showStyles />
         </Wide>
       </section>
@@ -612,7 +621,7 @@ export default async function FloorPlansPage() {
           <SectionLead
             eyebrow="Pricing"
             title="Floor plan pricing"
-            description="Choose the plan format you need. More detailed or multi-level plans can be quoted based on complexity."
+            description="Choose a format for each floor. Black-and-white and full-colour 2D redraws have separate rates."
           />
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 lg:gap-6">
             {PRICING_CARDS.map((card) => (

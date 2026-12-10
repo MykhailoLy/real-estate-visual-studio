@@ -148,8 +148,12 @@ export default async function HomePage() {
             Real Estate Photo Editing, Virtual Staging &amp; Floor Plans
           </h1>
           <p className="mt-3 text-base lg:text-lg text-muted leading-relaxed max-w-4xl">
-            Professional property visuals for real estate agents and photographers.
-            Compare the results below and start with one image or a full project.
+            Send us your listing photos or measured sketches from anywhere. We edit
+            photos, furnish empty rooms and redraw floor plans for agents and photographers.
+            For an on-site shoot, see our{" "}
+            <Link href="/local" className="font-semibold text-primary underline underline-offset-4">
+              photography and 360° tours in Alicante and Costa Blanca
+            </Link>.
           </p>
           <div className="mt-5 flex flex-wrap items-center gap-x-6 gap-y-2">
             <a
