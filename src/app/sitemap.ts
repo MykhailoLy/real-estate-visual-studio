@@ -14,7 +14,6 @@ const englishMarketingRoutes = [
   // /portfolio is intentionally omitted: the obsolete public
   // /portfolio route now permanently redirects (308) to /gallery,
   // so it must not appear in the sitemap.
-  { path: "/local", priority: 0.7, changeFrequency: "monthly" },
   { path: "/renders", priority: 0.7, changeFrequency: "monthly" },
   { path: "/online-retail", priority: 0.6, changeFrequency: "monthly" },
   { path: "/blog", priority: 0.7, changeFrequency: "weekly" },

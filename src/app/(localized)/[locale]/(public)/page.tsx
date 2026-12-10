@@ -266,6 +266,9 @@ export default async function SpanishHomePage() {
             >
               Cómo hacer tu primer pedido
             </a>
+            <Link href="/es/local" className="inline-flex min-h-11 items-center text-sm font-semibold text-primary underline underline-offset-4">
+              Fotografía y tours 360° en Alicante y la Costa Blanca
+            </Link>
           </div>
         </div>
       </section>

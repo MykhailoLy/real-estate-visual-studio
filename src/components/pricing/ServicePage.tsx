@@ -88,6 +88,7 @@ export interface ServicePageProps {
   welcomeOfferDescription?: string;
   orderHref: string;
   orderLabel: string;
+  quoteAction?: ReactNode;
 
   // Section B — when to use
   whenToUseTitle: string;
@@ -192,6 +193,7 @@ export default async function ServicePage({
   welcomeOfferDescription,
   orderHref,
   orderLabel,
+  quoteAction,
   whenToUseTitle,
   whenToUseDescription,
   useCases,
@@ -294,6 +296,7 @@ export default async function ServicePage({
               </Link>
             </div>
           </div>
+          {quoteAction}
           <ServiceSectionNav locale={altLocale} />
         </Wide>
       </section>

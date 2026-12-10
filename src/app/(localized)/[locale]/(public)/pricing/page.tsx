@@ -408,7 +408,7 @@ export default function SpanishPricingPage() {
             <div className="bg-white border border-border rounded-2xl p-6 lg:p-8 shadow-sm">
               <PricingTable rows={localRows} />
               <TrackedLink
-                href="/es/contact"
+                href="/es/local"
                 analyticsLabel="Solicitar presupuesto"
                 analyticsLocation="pricing_card"
                 className="mt-6 inline-flex items-center gap-2 px-6 py-3 border border-primary text-primary text-sm font-semibold rounded-lg hover:bg-primary hover:text-white transition-colors"

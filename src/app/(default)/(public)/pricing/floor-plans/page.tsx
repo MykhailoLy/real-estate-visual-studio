@@ -1,3 +1,4 @@
+import ProjectQuote from "@/components/pricing/ProjectQuote";
 import ServiceSectionNav from "@/components/pricing/ServiceSectionNav";
 import type { Metadata } from "next";
 import Link from "next/link";
@@ -458,6 +459,7 @@ export default async function FloorPlansPage() {
               </Link>
             </div>
           </div>
+          <ProjectQuote service="Floor Plans" unit="floors" />
           <ServiceSectionNav locale="en" showStyles />
         </Wide>
       </section>

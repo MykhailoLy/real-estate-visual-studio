@@ -1,3 +1,4 @@
+import ProjectQuote from "@/components/pricing/ProjectQuote";
 import type { Metadata } from "next";
 import { Paintbrush, Wrench, Trees, Layers } from "lucide-react";
 import ServicePage from "@/components/pricing/ServicePage";
@@ -56,6 +57,7 @@ export default function VirtualRenovationPricingPage() {
       priceLine="Option-based pricing"
       orderHref="/dashboard/orders/new/virtual-renovation"
       orderLabel="Order Virtual Renovation"
+      quoteAction={<ProjectQuote service="Virtual Renovation" unit="images" />}
       whenToUseTitle="When to use Virtual Renovation"
       whenToUseDescription="Virtual renovation helps buyers and sellers see the potential of a property without construction — turning dated or empty spaces into confident listing visuals."
       useCases={[

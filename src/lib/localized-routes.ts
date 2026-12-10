@@ -1,5 +1,6 @@
 export const localizedRoutes = [
   { englishPath: "/", spanishPath: "/es", priority: 1 },
+  { englishPath: "/local", spanishPath: "/es/local", priority: 0.7 },
   { englishPath: "/pricing", spanishPath: "/es/pricing", priority: 0.9 },
   { englishPath: "/contact", spanishPath: "/es/contact", priority: 0.8 },
   { englishPath: "/about", spanishPath: "/es/about", priority: 0.7 },

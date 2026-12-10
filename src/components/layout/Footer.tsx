@@ -60,7 +60,8 @@ const footerCopy = {
       { href: "/es/pricing/virtual-renovation", label: "Renovación virtual" },
       { href: "/es/pricing/floor-plans", label: "Planos 3D" },
       { href: "/es/pricing/photo-editing", label: "Edición fotográfica" },
-      { href: "/es/pricing", label: "Fotografía" },
+      { href: "/es/local#real-estate-photography", label: "Fotografía" },
+      { href: "/es/local#360-virtual-tours", label: "Tours virtuales 360°" },
     ],
     pages: [
       { href: "/es/gallery", label: "Galería" },

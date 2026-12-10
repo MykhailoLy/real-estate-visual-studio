@@ -1481,7 +1481,8 @@ test("homepage, footer, and language switch use canonical pricing routes", async
     ["Renovación virtual", "/es/pricing/virtual-renovation"],
     ["Planos 3D", "/es/pricing/floor-plans"],
     ["Edición fotográfica", "/es/pricing/photo-editing"],
-    ["Fotografía", "/es/pricing"],
+    ["Fotografía", "/es/local#real-estate-photography"],
+    ["Tours virtuales 360°", "/es/local#360-virtual-tours"],
   ] as const) {
     await expect(
       spanishFooter.getByRole("link", { name: label, exact: true }),
