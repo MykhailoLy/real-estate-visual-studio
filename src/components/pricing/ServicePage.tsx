@@ -109,7 +109,7 @@ export interface ServicePageProps {
   pricingTitle: string;
   pricingDescription: string;
   pricingCards: PricingCard[];
-  pricingFootnote?: string;
+  pricingFootnote?: ReactNode;
 
   // Section G — FAQ
   faqTitle: string;
@@ -475,9 +475,9 @@ export default async function ServicePage({
             ))}
           </div>
           {pricingFootnote && (
-            <p className="mt-6 text-sm lg:text-public-copy-sm text-muted leading-relaxed max-w-2xl">
+            <div className="mt-6 text-sm lg:text-public-copy-sm text-muted leading-relaxed max-w-2xl">
               {pricingFootnote}
-            </p>
+            </div>
           )}
           <p className="mt-3 text-sm lg:text-public-copy-sm text-muted leading-relaxed max-w-2xl">
             {labels?.taxNotice ?? PUBLIC_TAX_NOTICE}
