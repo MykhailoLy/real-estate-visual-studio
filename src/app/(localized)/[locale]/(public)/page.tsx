@@ -1,6 +1,7 @@
 import Link from "next/link";
 import ClientPortalLink from "@/components/dashboard/ClientPortalLink";
 import { ArrowRight } from "lucide-react";
+import StudioSpotlight from "@/components/home/StudioSpotlight";
 import BeforeAfterShowcase, {
   type ShowcaseSlide,
 } from "@/components/home/BeforeAfterShowcase";
@@ -244,15 +245,16 @@ export default async function SpanishHomePage() {
   return (
     <>
       <section className="bg-white border-b border-border">
-        <div className="max-w-[1500px] mx-auto px-4 sm:px-6 lg:px-12 py-6 lg:py-8">
-          <h1 className="text-2xl sm:text-3xl lg:text-4xl font-bold text-primary leading-tight tracking-tight">
+        <div className="mx-auto grid max-w-[1500px] px-4 py-3 sm:px-6 sm:py-5 md:grid-cols-2 md:gap-x-6 lg:px-12 lg:py-7 xl:gap-x-12">
+          <h1 className="self-end text-2xl font-bold leading-tight tracking-tight text-balance text-primary sm:text-3xl lg:text-4xl xl:text-[2.625rem]">
             Edición fotográfica inmobiliaria, Virtual Staging y planos
           </h1>
+          <StudioSpotlight locale="es" />
           <p className="mt-3 text-base lg:text-lg text-muted leading-relaxed max-w-4xl">
             Visuales profesionales para agentes y fotógrafos inmobiliarios.
             Compara los resultados y empieza con una imagen o un proyecto completo.
           </p>
-          <div className="mt-5 flex flex-wrap items-center gap-x-6 gap-y-2">
+          <div className="mt-2 flex flex-wrap items-center gap-x-4 gap-y-1 self-start lg:mt-5 lg:gap-x-5">
             <a
               href="#services"
               className="inline-flex min-h-11 items-center gap-2 rounded-lg bg-primary px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-primary-light focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary"
@@ -264,7 +266,7 @@ export default async function SpanishHomePage() {
               href="#how-it-works"
               className="inline-flex min-h-11 items-center text-sm font-semibold text-primary underline decoration-border-strong underline-offset-4 hover:decoration-primary focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary"
             >
-              Cómo hacer tu primer pedido
+              Cómo pedir
             </a>
           </div>
         </div>

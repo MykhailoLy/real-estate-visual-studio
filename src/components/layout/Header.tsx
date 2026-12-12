@@ -6,6 +6,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import {
   BookOpen,
+  Camera,
   ChevronDown,
   FileText,
   HelpCircle,
@@ -88,6 +89,15 @@ export type ResourceMenuItem = {
 };
 
 export const resourceMenuItems: ResourceMenuItem[] = [
+  {
+    label: "For Studios",
+    esLabel: "Para estudios",
+    description: "Remote post-production for real estate photographers.",
+    esDescription: "Posproducción a distancia para fotógrafos inmobiliarios.",
+    href: "/for-studios",
+    localizedHref: "/es/for-studios",
+    icon: Camera,
+  },
   {
     label: "About",
     esLabel: "Sobre nosotros",

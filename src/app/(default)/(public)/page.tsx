@@ -3,6 +3,7 @@ import { unstable_cache } from "next/cache";
 import Link from "next/link";
 import ClientPortalLink from "@/components/dashboard/ClientPortalLink";
 import { ArrowRight } from "lucide-react";
+import StudioSpotlight from "@/components/home/StudioSpotlight";
 import BeforeAfterShowcase, {
   type ShowcaseSlide,
 } from "@/components/home/BeforeAfterShowcase";
@@ -143,15 +144,16 @@ export default async function HomePage() {
 
       {/* Explain the offer and next steps before the visual comparison. */}
       <section className="bg-white border-b border-border">
-        <div className="max-w-[1500px] mx-auto px-4 sm:px-6 lg:px-12 py-6 lg:py-8">
-          <h1 className="text-2xl sm:text-3xl lg:text-4xl font-bold text-primary leading-tight tracking-tight">
+        <div className="mx-auto grid max-w-[1500px] px-4 py-3 sm:px-6 sm:py-5 md:grid-cols-2 md:gap-x-6 lg:px-12 lg:py-7 xl:gap-x-12">
+          <h1 className="self-end text-2xl font-bold leading-tight tracking-tight text-balance text-primary sm:text-3xl lg:text-4xl xl:text-[2.625rem]">
             Real Estate Photo Editing, Virtual Staging &amp; Floor Plans
           </h1>
+          <StudioSpotlight locale="en" />
           <p className="mt-3 text-base lg:text-lg text-muted leading-relaxed max-w-4xl">
             Professional property visuals for real estate agents and photographers.
             Compare the results below and start with one image or a full project.
           </p>
-          <div className="mt-5 flex flex-wrap items-center gap-x-6 gap-y-2">
+          <div className="mt-2 flex flex-wrap items-center gap-x-4 gap-y-1 self-start lg:mt-5 lg:gap-x-5">
             <a
               href="#services"
               className="inline-flex min-h-11 items-center gap-2 rounded-lg bg-primary px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-primary-light focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary"
@@ -163,7 +165,7 @@ export default async function HomePage() {
               href="#how-it-works"
               className="inline-flex min-h-11 items-center text-sm font-semibold text-primary underline decoration-border-strong underline-offset-4 hover:decoration-primary focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary"
             >
-              How to place your first order
+              How to order
             </a>
           </div>
         </div>

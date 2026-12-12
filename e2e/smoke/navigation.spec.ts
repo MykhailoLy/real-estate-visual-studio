@@ -364,6 +364,46 @@ for (const width of [390, 1440]) {
 }
 
 for (const locale of ["en", "es"] as const) {
+  test(`studio trial in ${locale} prepares a local request without a submission`, async ({ page }, testInfo) => {
+    const guard = await installSmokeNetworkGuards(page, testInfo);
+    const es = locale === "es";
+    const path = es ? "/es/for-studios" : "/for-studios";
+    await page.setViewportSize({ width: 360, height: 800 });
+    await page.goto(es ? "/es" : "/");
+    const main = page.getByRole("main");
+    const entry = main.locator(`a[href="${path}"]`);
+    await expect(entry).toBeInViewport();
+    await entry.click();
+    await expect(page).toHaveURL(path);
+    await expect(main.getByRole("heading", { level: 1 })).toHaveCount(1);
+    await expect(page.locator('link[rel="canonical"]')).toHaveAttribute("href", `https://picchuspot.com${path}`);
+    await expect(page.getByRole("banner").getByRole("link", { name: es ? "English" : "Español" }))
+      .toHaveAttribute("href", es ? "/for-studios" : "/es/for-studios");
+    await page.getByRole("button", { name: es ? "Rechazar" : "Reject", exact: true }).click();
+
+    const slider = main.getByRole("slider");
+    await slider.press("End");
+    await expect(slider).toHaveValue("100");
+    await slider.press("Home");
+    await expect(slider).toHaveValue("0");
+    await main.locator('a[href="#studio-quote"]').click();
+    await expect(main.locator("#studio-quote h2")).toBeInViewport();
+    const photos = es ? "Edición de fotos y revisión final" : "Photo editing and final checks";
+    const tour = es ? "Tours 360° con tus panorámicas" : "360° tours from your panoramas";
+    await main.getByRole("checkbox", { name: photos }).check();
+    await main.getByRole("checkbox", { name: tour }).check();
+    await main.getByRole("checkbox", { name: photos }).uncheck();
+    const draft = main.locator('a[href^="mailto:"]');
+    const href = new URL((await draft.getAttribute("href"))!);
+    expect(href.pathname).toBe("hello@picchuspot.com");
+    expect(href.searchParams.get("body")).toContain(tour);
+    expect(href.searchParams.get("body")).not.toContain(photos);
+    await main.locator("#studio-quote summary").click();
+    await expect(main.locator("#studio-quote details p")).toHaveText(href.searchParams.get("body")!);
+    await expect(main.locator('input[type="file"], form')).toHaveCount(0);
+    await guard.expectClean();
+  });
+
   test(`homepage discovery and first-order guide work in ${locale}`, async ({ page }, testInfo) => {
     await page.setViewportSize({ width: 390, height: 844 });
     await page.goto(locale === "es" ? "/es" : "/");
