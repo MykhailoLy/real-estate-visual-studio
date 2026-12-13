@@ -31,6 +31,7 @@ const footerCopy = {
     ],
     pages: [
       { href: "/gallery", label: "Gallery" },
+      { href: "/for-studios", label: "For Studios" },
       { href: "/blog", label: "Blog" },
       { href: "/pricing", label: "Pricing" },
       { href: "/dashboard/orders/new", label: "Order Online", tracked: true },
@@ -64,6 +65,7 @@ const footerCopy = {
     ],
     pages: [
       { href: "/es/gallery", label: "Galería" },
+      { href: "/es/for-studios", label: "Para estudios" },
       { href: "/es/pricing", label: "Precios" },
       { href: "/dashboard/orders/new", label: "Pedir online", tracked: true },
       { href: "/es/about", label: "Sobre nosotros" },

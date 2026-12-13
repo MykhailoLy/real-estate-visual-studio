@@ -2,6 +2,7 @@ export const localizedRoutes = [
   { englishPath: "/", spanishPath: "/es", priority: 1 },
   { englishPath: "/pricing", spanishPath: "/es/pricing", priority: 0.9 },
   { englishPath: "/contact", spanishPath: "/es/contact", priority: 0.8 },
+  { englishPath: "/for-studios", spanishPath: "/es/for-studios", priority: 0.8 },
   { englishPath: "/about", spanishPath: "/es/about", priority: 0.7 },
   { englishPath: "/faq", spanishPath: "/es/faq", priority: 0.6 },
   { englishPath: "/legal", spanishPath: "/es/legal", priority: 0.4 },

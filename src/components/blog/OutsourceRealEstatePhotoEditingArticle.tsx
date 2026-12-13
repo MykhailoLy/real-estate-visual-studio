@@ -395,6 +395,11 @@ export default function OutsourceRealEstatePhotoEditingArticle() {
 
       <p>
         Keep the approved brief and references in one place. Update them when your needs change.
+        {" "}See how a studio can{" "}
+        <InternalArticleLink href="/for-studios#sample-delivery">
+          hand off one shoot for editing
+        </InternalArticleLink>
+        , from the original exposures to the final exports.
       </p>
 
       <h2 id="start-a-photo-editing-order-with-picchuspot" className={sectionHeadingClass}>

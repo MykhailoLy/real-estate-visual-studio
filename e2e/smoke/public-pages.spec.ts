@@ -33,10 +33,12 @@ test("document roots emit the route language and inherited metadata in the origi
 }) => {
   for (const [path, language] of [
     ["/", "en"],
+    ["/for-studios", "en"],
     ["/pricing/virtual-staging", "en"],
     ["/login", "en"],
     ["/signup", "en"],
     ["/es", "es"],
+    ["/es/for-studios", "es"],
     ["/es/pricing/virtual-staging", "es"],
     ["/es/legal", "es"],
     ["/es/gallery", "es"],
@@ -2393,9 +2395,11 @@ test("header Explore menu exposes Blog in English order and preserves Spanish li
     has: page.getByText("Explore", { exact: true }),
   });
   await expect(englishExplore.getByRole("link")).toHaveText([
-    /^About/, /^Contact Us/, /^Pricing/, /^Gallery/, /^Blog/, /^FAQ/,
+    /^For Studios/, /^About/, /^Contact Us/, /^Pricing/, /^Gallery/, /^Blog/, /^FAQ/,
     /^Terms & Conditions/, /^Privacy Policy/,
   ]);
+  await expect(englishExplore.getByRole("link", { name: /^For Studios/ }))
+    .toHaveAttribute("href", "/for-studios");
   const blogLink = englishExplore.getByRole("link", { name: /^Blog/ });
   await expect(blogLink).toHaveAttribute("href", "/blog");
   await expect(blogLink).toContainText(
@@ -2424,9 +2428,11 @@ test("header Explore menu exposes Blog in English order and preserves Spanish li
     has: page.getByText("Explorar", { exact: true }),
   });
   await expect(spanishExplore.getByRole("link")).toHaveText([
-    /^Sobre nosotros/, /^Contacto/, /^Precios/, /^Galería/,
+    /^Para estudios/, /^Sobre nosotros/, /^Contacto/, /^Precios/, /^Galería/,
     /^Preguntas frecuentes/, /^Términos y condiciones/, /^Política de privacidad/,
   ]);
+  await expect(spanishExplore.getByRole("link", { name: /^Para estudios/ }))
+    .toHaveAttribute("href", "/es/for-studios");
   await expect(spanishMenu.getByRole("link", { name: /^Blog/ })).toHaveCount(0);
   await expect(spanishMenu.locator('a[href="/es/blog"]')).toHaveCount(0);
   expect((await request.get("/es/blog")).status()).toBe(404);
