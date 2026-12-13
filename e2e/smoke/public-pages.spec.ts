@@ -157,7 +157,10 @@ for (const path of [
       expect(html.match(/<body(?:\s|>)/gi), path).toHaveLength(1);
       expect(html, path).toMatch(/<html\s+lang="en"/);
       expect(html, path).toMatch(/<meta\s+name="theme-color"\s+content="#071A2B"/);
-      expect(html, path).toMatch(/<body\s+class="[^"]*geist_[^"]*__variable[^"]*antialiased/);
+      // The next/font class name is build-specific. Check the server classes
+      // against the hydrated body and verify the actual font below.
+      const serverBodyClass = html.match(/<body\s+class="([^"]+)"/)?.[1] ?? "";
+      expect(serverBodyClass, path).toContain("antialiased flex flex-col min-h-screen w-full overflow-x-clip");
       await expect(page.locator("html")).toHaveAttribute("lang", "en");
       await expect(page.locator('meta[name="robots"]')).toHaveAttribute("content", "noindex");
       await expect(page.getByRole("heading", { level: 1, name: "404", exact: true })).toBeInViewport();
@@ -171,8 +174,11 @@ for (const path of [
           : "Open PicchuSpot AI assistant",
         exact: true,
       })).toBeVisible();
+      const body = page.locator("body");
+      await expect(body).toHaveClass(serverBodyClass);
+      await expect(body).toHaveCSS("--font-geist-sans", /Geist/);
       await page.evaluate(() => document.fonts.ready);
-      expect(await page.locator("body").evaluate((node) => getComputedStyle(node).fontFamily)).toContain("Geist");
+      expect(await body.evaluate((node) => getComputedStyle(node).fontFamily)).toContain("Geist");
       try {
         await guard.expectClean();
       } catch (error) {
