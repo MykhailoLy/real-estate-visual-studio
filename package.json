@@ -102,7 +102,7 @@
     "stripe": "^22.3.1",
     "tailwind-merge": "^3.6.0",
     "yet-another-react-lightbox": "^3.32.0",
-    "zod": "^4.4.3"
+    "zod": "^4.6.7"
   },
   "devDependencies": {
     "@playwright/test": "1.61.1",
